@@ -6831,7 +6831,7 @@ ${shareUrl}`;
         <div class="rk-main">
           <div class="rk-name">${esc(e.countryFlag)} ${esc(e.name)} <span style="font-size:10.5px;color:#cbd5e1;font-weight:700;">(${esc(e.countryName)})</span></div>
           ${comp ? `<div class="rk-comp">${esc(comp)}</div>` : ''}
-          <div class="rk-meta">${esc(e.tier)} · ${wRank ? `세계 ${esc(wRank)} · ` : ''}${esc(e.registeredAt || '')}</div>
+          <div class="rk-meta">${esc(e.tier)} · ${Number(e.reachTime) > 0 ? `⏱ 도달 ${esc(formatTime(Number(e.reachTime)))} (${esc(Number(e.reachTime).toFixed(1))}초) · ` : '⏱ 도달시간 없음 · '}${wRank ? `세계 ${esc(wRank)} · ` : ''}${esc(e.registeredAt || '')}</div>
         </div>
         <div class="rk-score">
           <div class="rk-score-val">${esc(val)}</div>
