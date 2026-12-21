@@ -3507,9 +3507,6 @@
   /* =========================================================================
      5-Stage Anatomical Geometry (Single Source of Truth)
      ========================================================================= */
-  // [TEMP TEST FEATURE] 쉽게 끄거나 삭제할 수 있는 난소 직행 테스트 포탈
-  const TEST_TELEPORT_ENABLED = true;
-  const TEST_PORTAL = { x: 0, y: 538, r: 13 };
 
   const TOTAL_POPULATION = 300_000_000;
   const COURSE_LEN = 13400;
@@ -4817,7 +4814,7 @@
     return {
       countryFlag: c[0], countryName, country, popLabel, probLabel, rarityBadge, sex, babyName, origin,
       futureJob, futureJobCandidates, lifeMotto,
-      cardId,
+      cardId, reachTime: Math.round((Number(elapsedTime) || 0) * 10) / 10,
       finAssetMan, wealthTopRaw, wealthTopLabel, wealthWorldRankLabel, wealthCompLabel,
       lookBand: looksTopRaw <= 39 ? '상위' : (looksTopRaw <= 60 ? '중위' : '하위'),
       maxStatRarity, comboTopRaw, comboTopLabel, comboScore,
@@ -6000,7 +5997,7 @@
       'looksTopPct', 'looksWorldRank', 'looksComp',
       'iq', 'iqTopPct', 'iqWorldRank', 'iqComp',
       'finAssetMan', 'wealthTopPct', 'wealthWorldRank', 'wealthComp',
-      'comboTopPct', 'comboScore', 'userEmail', 'registeredAt'
+      'comboTopPct', 'comboScore', 'reachTime', 'userEmail', 'registeredAt'
     ]
   };
 
@@ -6115,6 +6112,10 @@
     },
 
     submitEntry(entry) {
+      if (!(Number(entry.reachTime) >= MIN_VALID_REACH_SEC)) {
+        showToast('도달 시간 기록이 없거나 30초 이내라 랭킹에 등록할 수 없어요.', 2800);
+        return { ok: false, duplicate: false, blocked: true };
+      }
       const entries = loadRankingStore();
       if (entries.some((e) => e.cardId && entry.cardId && e.cardId === entry.cardId)) {
         return { ok: false, duplicate: true };
@@ -6593,8 +6594,19 @@ ${shareUrl}`;
     };
   }
 
+  const MIN_VALID_REACH_SEC = 30;
+  function isSuspiciousReach(rpt) {
+    const t = Number(rpt && rpt.reachTime);
+    return !(t >= MIN_VALID_REACH_SEC);
+  }
   function recordOutcomeToCodex(rpt) {
     codexData.totalAttempts += 1;
+    if (!rpt.isPreview && !rpt.isMiscarriage && !rpt.isAbortion && isSuspiciousReach(rpt)) {
+      rpt._blockedByTime = true;
+      showToast(`${MIN_VALID_REACH_SEC}초 이내 도달은 비정상 기록으로 간주되어 도감·랭킹에 등록되지 않아요.`, 3200);
+      safeSaveCodex(codexData);
+      return;
+    }
     if (!rpt.isMiscarriage && !rpt.isAbortion) {
       const b = codexData.bestRecords || (codexData.bestRecords = makeEmptyBest());
       if (rpt.maxStatRarity > (b.tierLevel ?? -1)) {
@@ -6632,7 +6644,7 @@ ${shareUrl}`;
   }
 
   function saveCardToCodexCountries(rpt) {
-    if (!rpt || rpt.isPreview || rpt.isMiscarriage || rpt.isAbortion || rpt._savedToCodex) return;
+    if (!rpt || rpt.isPreview || rpt.isMiscarriage || rpt.isAbortion || rpt._savedToCodex || isSuspiciousReach(rpt)) return;
     if (rpt.maxStatRarity === 3 || rpt.maxStatRarity === 4) {
       rpt._savedToCodex = true;
       const isLegend = rpt.maxStatRarity === 4;
@@ -6652,6 +6664,7 @@ ${shareUrl}`;
         savedNames: existingNames,
         tier: isLegend ? '전설' : '유니크',
         cardId: rpt.cardId,
+        reachTime: rpt.reachTime,
         tierLevel: rpt.maxStatRarity,
         looksRarity: Number(rpt.looksRarity) || 0,
         iqRarity: Number(rpt.iqRarity) || 0,
@@ -6727,6 +6740,7 @@ ${shareUrl}`;
       wealthComp: getWealthComparison(Number(rpt.finAssetMan) || 0, wPct),
       comboTopPct: cPct,
       comboScore: cScore,
+      reachTime: Number(rpt.reachTime) || 0,
       userEmail: codexData.userEmail || '',
       registeredAt: new Date().toLocaleString('ko-KR')
     };
@@ -8061,7 +8075,7 @@ ${shareUrl}`;
       s.vy = Math.abs(s.vy) * 0.35 + 45;
     }
 
-    const maxBackY = s.type === 'player' && TEST_TELEPORT_ENABLED ? START_Y + 560 : START_Y + 100;
+    const maxBackY = START_Y + 100;
     if (s.y > maxBackY) {
       s.y = maxBackY;
       s.vy = -Math.abs(s.vy) * 0.35;
@@ -8344,24 +8358,6 @@ ${shareUrl}`;
         Sound.boost();
         spawnBubbleBurst(b.x, b.y, 18, '#ffd466', 140);
       }
-    }
-
-    // [TEMP TEST FEATURE] 출발선 우측 텔레포트 포탈 -> 정답 난소(난자 앞) 직행 워프
-    if (TEST_TELEPORT_ENABLED && Math.hypot(player.x - TEST_PORTAL.x, player.y - TEST_PORTAL.y) < player.headR + TEST_PORTAL.r + 4) {
-      player.x = eggX;
-      player.y = CHAMBER_CENTER_Y + EGG_SHELL_RADIUS + 82;
-      player.vx = 0;
-      player.vy = -120;
-      cameraX = eggX;
-      cameraY = CHAMBER_CENTER_Y + 45;
-      eggSpotted = true;
-      currentStageIdx = 4; // 난소
-      warpFlash = 1.0;
-      Sound.warp();
-      shockwaves.push({ x: eggX, y: player.y, r: 10, maxR: 150, life: 0.45, maxLife: 0.45, color: '#56f0e5', width: 5 });
-      spawnBubbleBurst(eggX, player.y, 20, '#56f0e5', 140);
-      updateHUD();
-      return;
     }
 
     if (!eggSpotted && Math.hypot(player.x - eggX, player.y - CHAMBER_CENTER_Y) < 420) {
@@ -9553,40 +9549,6 @@ ${shareUrl}`;
     drawChannelWalls(t);
     drawEndChambers(t);
     drawBubbles(t);
-
-    // [TEMP TEST FEATURE] Render hidden warp portal behind the start line
-    if (TEST_TELEPORT_ENABLED && cameraY > -700) {
-      ctx.save();
-      const px = TEST_PORTAL.x;
-      const py = TEST_PORTAL.y;
-      const pr = TEST_PORTAL.r;
-      const pulse = 1 + Math.sin(t * 6.5) * 0.08;
-      ctx.shadowColor = '#56f0e5';
-      ctx.shadowBlur = 14;
-      const pg = ctx.createRadialGradient(px, py, 2, px, py, pr * pulse);
-      pg.addColorStop(0, '#ffffff');
-      pg.addColorStop(0.45, 'rgba(86, 240, 229, 0.85)');
-      pg.addColorStop(1, 'rgba(20, 120, 220, 0.18)');
-      ctx.fillStyle = pg;
-      ctx.beginPath();
-      ctx.arc(px, py, pr * pulse, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-
-      ctx.strokeStyle = '#9cfcf5';
-      ctx.lineWidth = 1.8;
-      ctx.setLineDash([5, 4]);
-      ctx.beginPath();
-      ctx.arc(px, py, pr + 4, t * 2.8, t * 2.8 + Math.PI * 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.fillStyle = '#e0fffe';
-      ctx.font = '800 9px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('TEST', px, py - pr - 7);
-      ctx.restore();
-    }
 
     const viewTop = cameraY - (viewH / screenScale) * 0.72;
     const viewBot = cameraY + (viewH / screenScale) * 0.72;
