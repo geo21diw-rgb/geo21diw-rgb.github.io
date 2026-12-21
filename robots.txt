@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://geo21diw-rgb.github.io/sitemap.xml

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>라면 먹고 갈래? - 3억 분의 1 생명 탄생 레이스 웹게임</title>
+<link rel="canonical" href="https://geo21diw-rgb.github.io/">
+<meta name="keywords" content="라면 먹고 갈래, 라면먹고갈래, 라면 먹고 갈래 게임, 웹게임, 정자 레이스 게임, 출생 가챠">
+<!-- 네이버/구글 소유확인 메타태그 자리 -->
+<meta name="description" content="3억 분의 1, 나는 어떻게 태어났을까? 생명 탄생 레이스 웹게임 '라면 먹고 갈래?'. 설치 없이 브라우저에서 바로 플레이하세요.">
+<meta property="og:title" content="라면 먹고 갈래?"><meta property="og:description" content="3억 분의 1 레이스에서 살아남아 나의 출생 리포트를 받아보세요."><meta property="og:type" content="website"><meta property="og:url" content="https://geo21diw-rgb.github.io/"><meta property="og:site_name" content="라면 먹고 갈래?">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ff4d2e' font-family='sans-serif' font-weight='900'%3E%3F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#000;--ink:#fff;--mut:#a3a3a3;--line:#262626;--ac:#ff4d2e;--card:#111}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+a{color:inherit}h1,h2,h3{margin:0;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.w{max-width:1200px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:9;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;height:64px;gap:24px}
+.logo{font-weight:800;font-size:20px;text-decoration:none}.logo span{color:var(--ac)}
+nav{margin-left:auto;display:flex;gap:22px}nav a{text-decoration:none;color:var(--mut);font-size:15px}nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 34px;border-radius:999px;background:#fff;color:#000;font-weight:800;font-size:18px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:scale(1.05)}.btn.ac{background:var(--ac);color:#fff}.btn.sm{min-height:40px;padding:0 18px;font-size:15px}
+a:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.hero{min-height:calc(100svh - 64px);display:grid;place-items:center;text-align:center;padding:60px 20px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(52px,11vw,120px)}
+.hero p{color:var(--mut);font-size:clamp(17px,2.2vw,21px);margin:22px 0 36px}
+.hero .cnt{font-size:15px;color:var(--mut);margin-top:28px}.hero .cnt b{color:var(--ac)}
+.dots{position:absolute;inset:0;pointer-events:none;opacity:.5}
+section{padding:96px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(34px,5vw,56px);margin-bottom:14px}
+.lead{color:var(--mut);max-width:40em;margin:0 0 48px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.steps div{background:var(--card);padding:32px 28px}
+.steps .n{font-size:15px;color:var(--ac);font-weight:700}.steps h3{font-size:26px;margin:10px 0 10px}.steps p{margin:0;color:var(--mut);font-size:16px}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.big div{border-top:2px solid #fff;padding-top:16px}.big b{display:block;font-size:clamp(34px,4.5vw,54px);font-weight:800;line-height:1}.big span{color:var(--mut);font-size:15px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.feat h3{font-size:22px;margin-bottom:8px}.feat p{margin:0;color:var(--mut);font-size:16px}
+.keys{display:flex;flex-wrap:wrap;gap:12px}
+.keys div{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+kbd{font:700 15px Pretendard,sans-serif;background:#fff;color:#000;border-radius:8px;padding:6px 10px;box-shadow:0 3px 0 #777}
+details{border-bottom:1px solid var(--line);padding:20px 0}summary{cursor:pointer;font-weight:700;font-size:19px}details p{color:var(--mut);margin:12px 0 0}
+.cta{text-align:center;background:var(--ac);border:0}.cta h2{font-size:clamp(40px,7vw,80px)}.cta p{margin:10px 0 32px;font-size:19px}
+footer{padding:40px 0;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}footer .w{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+@media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}.big{grid-template-columns:repeat(2,minmax(0,1fr))}nav{display:none}section{padding:72px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.dots{display:none}}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"라면 먹고 갈래?","alternateName":"라면먹고갈래","url":"https://geo21diw-rgb.github.io/","genre":["레이싱","캐주얼"],"gamePlatform":"Web browser","applicationCategory":"Game","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+</head><body>
+<header><div class="w"><a class="logo" href="#">라면 먹고 갈래<span>?</span></a><nav><a href="#how">게임 소개</a><a href="#collect">도감·랭킹</a><a href="#control">조작법</a><a href="#faq">FAQ</a></nav><a class="btn sm ac" href="game.html">플레이</a></div></header>
+
+<div class="hero"><canvas class="dots" id="dots"></canvas><div style="position:relative">
+<h1>라면 먹고 갈래?</h1>
+<p>3억 분의 1. 당신은 이 레이스에서 이겨서 태어났습니다.<br>한 번 더, 처음부터 달려볼래요?</p>
+<a class="btn" href="game.html">응</a>
+<div class="cnt">출발선 경쟁자 <b>300,000,000</b>명 · 설치 없이 브라우저에서 바로</div>
+</div></div>
+
+<section id="how"><div class="w">
+<h2>세 단계, 한 판이면 인생이 정해진다</h2>
+<p class="lead">질에서 나팔관까지 이어지는 코스를 달리고, 마지막 관문을 뚫어야 비로소 출생 리포트가 열립니다.</p>
+<div class="steps">
+<div><span class="n">1단계</span><h3>3억 명과 레이스</h3><p>방향키로 조향하고 에너지 버블을 먹으며 경쟁자를 밀어내세요. 생명력과 스태미나 관리가 관건입니다.</p></div>
+<div><span class="n">2단계</span><h3>투명대 돌파</h3><p>난자 앞 마지막 경쟁. Space나 ▲를 연타해 보호막을 가장 먼저 뚫어야 합니다.</p></div>
+<div><span class="n">3단계</span><h3>출생 리포트</h3><p>수정에 성공하면 출생 국가, 외모, 지능, 가정 형편, 부모님 직업까지 한 장의 리포트로 공개됩니다.</p></div>
+</div></div></section>
+
+<section><div class="w">
+<div class="big">
+<div><b>3억</b><span>출발선의 경쟁자 수</span></div>
+<div><b>203</b><span>수집할 수 있는 출생 국가</span></div>
+<div><b>30회</b><span>매일 무료 출생 가챠</span></div>
+<div><b>15.3%</b><span>실제 통계 기반 초기 유산 판정</span></div>
+</div></div></section>
+
+<section id="collect"><div class="w">
+<h2>태어날 때마다 카드 한 장</h2>
+<p class="lead">레이스에서 이길 때마다 새로운 출생 카드가 쌓입니다. 전설 등급을 노려보세요.</p>
+<div class="feat">
+<div><h3>카드 도감</h3><p>203개국 출생 카드를 모으고 유니크·전설 등급을 채워 보세요.</p></div>
+<div><h3>출생 가챠</h3><p>레이스 없이도 무료로 하루 30번, 다른 인생을 뽑아볼 수 있어요.</p></div>
+<div><h3>4개 부문 랭킹</h3><p>외모, 지능, 재력, 종합 점수로 다른 플레이어와 경쟁합니다.</p></div>
+<div><h3>통계 기반 결과</h3><p>국가·소득·지능 분포는 공개된 통계와 연구 자료를 바탕으로 계산됩니다.</p></div>
+</div></div></section>
+
+<section id="control"><div class="w">
+<h2>조작법</h2>
+<p class="lead">PC는 키보드, 모바일은 화면의 방향 패드와 DASH 버튼으로 플레이합니다.</p>
+<div class="keys">
+<div><kbd>W A S D</kbd><kbd>↑ ← ↓ →</kbd> 조향</div>
+<div><kbd>↓</kbd> 후진 · 유턴</div>
+<div><kbd>Shift</kbd> 대시</div>
+<div><kbd>Space</kbd> 연타 · 투명대 돌파</div>
+</div></div></section>
+
+<section id="faq"><div class="w">
+<h2>자주 묻는 질문</h2>
+<details><summary>무료인가요?</summary><p>네. 회원가입이나 설치 없이 무료로 플레이할 수 있습니다.</p></details>
+<details><summary>모바일에서도 되나요?</summary><p>네. 스마트폰 브라우저에서 화면 버튼으로 플레이할 수 있습니다.</p></details>
+<details><summary>랭킹에 이름을 올리려면?</summary><p>레이스를 마친 뒤 결과 화면에서 이름을 저장하고 랭킹에 등록하면 됩니다.</p></details>
+<details><summary>결과 수치는 진짜인가요?</summary><p>결과는 게임용 시뮬레이션입니다. 분포 수치는 공개 통계를 참고했지만 실제 개인의 운명과는 관계없어요.</p></details>
+</div></section>
+
+<section class="cta"><div class="w"><h2>라면 먹고 갈래?</h2><p>지금 바로 3억 명과 같은 출발선에 서 보세요.</p><a class="btn" href="game.html">응, 시작할게</a></div></section>
+
+<footer><div class="w"><span>© 2026 라면 먹고 갈래?</span><span>문의: 이메일 주소를 입력하세요</span></div></footer>
+<script>
+{
+const c=document.getElementById('dots'),x=c.getContext('2d');let W,H,P=[];
+const rs=()=>{W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;P=Array.from({length:Math.round(W/14)},()=>({x:Math.random()*W,y:Math.random()*H,v:20+Math.random()*50,a:Math.random()*6}))};
+addEventListener('resize',rs);rs();let l=performance.now();
+const f=t=>{const d=(t-l)/1000;l=t;x.clearRect(0,0,W,H);x.fillStyle='#fff';
+for(const p of P){p.y-=p.v*d;p.a+=d*4;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}const s=Math.sin(p.a)*6;x.globalAlpha=.35;x.beginPath();x.arc(p.x+s,p.y,2.2,0,7);x.fill();x.globalAlpha=.12;x.fillRect(p.x+s-.5,p.y+2,1,10)}
+requestAnimationFrame(f)};requestAnimationFrame(f);
+}
+</script>
+</body></html>
